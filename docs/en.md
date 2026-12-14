@@ -10,11 +10,24 @@ Acaia connected coffee scale: weight, timer, battery
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+The scale is reached over **Bluetooth** from the machine running Gladys (local access, no cloud, no account). Switch the scale on and make sure no phone is connected to it: a scale talks to one device at a time.
 
-## Usage
+- **Bluetooth address**: optional. Leave it empty to use the first Acaia scale found.
+- **Low battery threshold (%)**: the level at which the _Low battery_ trigger fires (15 by default).
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+## Devices
+
+One **Acaia scale** device with: _Weight (g)_, _Timer_ (seconds), _Battery_ (%) and a _Tare_ button.
+
+## Scenes and dashboards
+
+- **Triggers**: _Scale connected_, _Scale disconnected_, _Low battery_ (variable `battery`, fired once per discharge).
+- **Actions**: _Tare the scale_, _Start the timer_, _Stop the timer_, _Reset the timer_. Each returns `sent`, which is false when the scale is not connected.
+- **Widget** _Coffee scale_: live weight, timer and battery, Bluetooth status, and tare / timer buttons.
+
+## Limits
+
+The Bluetooth protocol follows the open-source library used by Home Assistant and has not been checked on every model. The container needs a Bluetooth stack and access to the host adapter; without them the integration stays _disconnected_ and says why in its logs.
 
 ## Help
 
