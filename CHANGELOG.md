@@ -13,5 +13,14 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Acaia integration, created from the Gladys JavaScript template.
+- Acaia scale device over Bluetooth: weight, timer, battery and a tare button, with automatic reconnection.
+- Scene triggers `scale_connected`, `scale_disconnected` and `battery_low`.
+- Scene actions to tare the scale and to start, stop and reset its timer.
+- `scale_status` dashboard widget with live weight, timer, battery, Bluetooth status and shortcuts.
+- Manifest texts and documentation in English, French, German and Spanish; cover image.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and their manifest entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-acaia/commits/main

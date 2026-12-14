@@ -4,176 +4,307 @@
   "name": "Acaia",
   "description": {
     "en": "Acaia connected coffee scale: weight, timer, battery",
-    "fr": "Intégration Acaia pour Gladys Assistant.",
-    "de": "Acaia-Integration für Gladys Assistant.",
-    "es": "Integración de Acaia para Gladys Assistant."
+    "fr": "Balance café Acaia connectée : poids, minuteur, batterie",
+    "de": "Vernetzte Acaia-Kaffeewaage: Gewicht, Timer, Batterie",
+    "es": "Báscula de café Acaia conectada: peso, temporizador, batería"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-acaia:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-acaia/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The scale is reached over Bluetooth from the machine running Gladys. Switch it on and leave its Bluetooth free (not connected to the Acaia app).",
+        "fr": "La balance est jointe en Bluetooth depuis la machine qui exécute Gladys. Allumez-la et laissez son Bluetooth libre (non connecté à l'app Acaia).",
+        "de": "Die Waage wird per Bluetooth vom Gladys-Rechner aus erreicht. Einschalten und Bluetooth frei lassen (nicht mit der Acaia-App verbunden).",
+        "es": "La báscula se conecta por Bluetooth desde la máquina que ejecuta Gladys. Enciéndala y deje su Bluetooth libre (sin la app de Acaia)."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "address",
+      "type": "string",
+      "label": {
+        "en": "Bluetooth address",
+        "fr": "Adresse Bluetooth",
+        "de": "Bluetooth-Adresse",
+        "es": "Dirección Bluetooth"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Address of the scale. Leave empty to use the first Acaia scale found.",
+        "fr": "Adresse de la balance. Laissez vide pour utiliser la première balance Acaia trouvée.",
+        "de": "Adresse der Waage. Leer lassen, um die erste gefundene Acaia-Waage zu nutzen.",
+        "es": "Dirección de la báscula. Déjela vacía para usar la primera báscula Acaia encontrada."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. AA:BB:CC:DD:EE:FF",
+        "fr": "ex. AA:BB:CC:DD:EE:FF",
+        "de": "z. B. AA:BB:CC:DD:EE:FF",
+        "es": "p. ej. AA:BB:CC:DD:EE:FF"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
+      "default": ""
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "battery_low_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwache Batterie (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The battery_low trigger fires when the battery falls to this level.",
+        "fr": "Le déclencheur « batterie faible » part quand la batterie descend à ce niveau.",
+        "de": "Der Auslöser „Batterie schwach“ greift, wenn die Batterie diesen Wert erreicht.",
+        "es": "El disparador de batería baja se activa cuando la batería llega a este nivel."
+      },
+      "required": false,
+      "default": 15,
+      "min": 1,
+      "max": 100
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "scale_connected",
+      "label": {
+        "en": "Scale connected",
+        "fr": "Balance connectée",
+        "de": "Waage verbunden",
+        "es": "Báscula conectada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The scale connected over Bluetooth.",
+        "fr": "La balance s'est connectée en Bluetooth.",
+        "de": "Die Waage hat sich per Bluetooth verbunden.",
+        "es": "La báscula se conectó por Bluetooth."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
+          "label": {
+            "en": "Scale",
+            "fr": "Balance",
+            "de": "Waage",
+            "es": "Báscula"
+          }
+        }
+      ]
+    },
+    {
+      "key": "scale_disconnected",
+      "label": {
+        "en": "Scale disconnected",
+        "fr": "Balance déconnectée",
+        "de": "Waage getrennt",
+        "es": "Báscula desconectada"
+      },
+      "description": {
+        "en": "The Bluetooth link to the scale was lost.",
+        "fr": "Le lien Bluetooth avec la balance a été perdu.",
+        "de": "Die Bluetooth-Verbindung zur Waage ging verloren.",
+        "es": "Se perdió el enlace Bluetooth con la báscula."
+      },
+      "fields": [
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Scale",
+            "fr": "Balance",
+            "de": "Waage",
+            "es": "Báscula"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Low battery",
+        "fr": "Batterie faible",
+        "de": "Batterie schwach",
+        "es": "Batería baja"
+      },
+      "description": {
+        "en": "The scale battery fell to the configured threshold.",
+        "fr": "La batterie de la balance a atteint le seuil configuré.",
+        "de": "Der Akku der Waage hat die eingestellte Schwelle erreicht.",
+        "es": "La batería de la báscula llegó al umbral configurado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Scale",
+            "fr": "Balance",
+            "de": "Waage",
+            "es": "Báscula"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "tare",
+      "label": {
+        "en": "Tare the scale",
+        "fr": "Tarer la balance",
+        "de": "Waage tarieren",
+        "es": "Tarar la báscula"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Set the displayed weight to zero.",
+        "fr": "Remet le poids affiché à zéro.",
+        "de": "Setzt das angezeigte Gewicht auf null.",
+        "es": "Pone a cero el peso mostrado."
+      },
+      "timeout_seconds": 10,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "start_timer",
+      "label": {
+        "en": "Start the timer",
+        "fr": "Lancer le minuteur",
+        "de": "Timer starten",
+        "es": "Iniciar el temporizador"
+      },
+      "description": {
+        "en": "Start the scale timer.",
+        "fr": "Démarre le minuteur de la balance.",
+        "de": "Startet den Timer der Waage.",
+        "es": "Inicia el temporizador de la báscula."
+      },
+      "timeout_seconds": 10,
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_timer",
+      "label": {
+        "en": "Stop the timer",
+        "fr": "Arrêter le minuteur",
+        "de": "Timer stoppen",
+        "es": "Detener el temporizador"
+      },
+      "description": {
+        "en": "Stop the scale timer.",
+        "fr": "Arrête le minuteur de la balance.",
+        "de": "Stoppt den Timer der Waage.",
+        "es": "Detiene el temporizador de la báscula."
+      },
+      "timeout_seconds": 10,
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "reset_timer",
+      "label": {
+        "en": "Reset the timer",
+        "fr": "Remettre le minuteur à zéro",
+        "de": "Timer zurücksetzen",
+        "es": "Reiniciar el temporizador"
+      },
+      "description": {
+        "en": "Reset the scale timer to zero.",
+        "fr": "Remet le minuteur de la balance à zéro.",
+        "de": "Setzt den Timer der Waage auf null.",
+        "es": "Pone a cero el temporizador de la báscula."
+      },
+      "timeout_seconds": 10,
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "scale_status",
+      "label": {
+        "en": "Coffee scale",
+        "fr": "Balance café",
+        "de": "Kaffeewaage",
+        "es": "Báscula de café"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Live weight, timer, battery and Bluetooth connection, with tare and timer shortcuts.",
+        "fr": "Poids, minuteur, batterie et connexion Bluetooth en direct, avec raccourcis tare et minuteur.",
+        "de": "Gewicht, Timer, Batterie und Bluetooth live, mit Tara- und Timer-Tasten.",
+        "es": "Peso, temporizador, batería y Bluetooth en vivo, con atajos de tara y temporizador."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 10
     }
   ]
 }
